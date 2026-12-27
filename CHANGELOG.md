@@ -2,6 +2,34 @@
 
 <!--next-version-placeholder-->
 
+## v1.0.0 (2026-12-27)
+
+### Chores
+
+- Add makefile
+  ([`9fb432b`](https://github.com/f-davin/beewi_smartclim/commit/9fb432be077537ab19d32410509c321f697a9fa8))
+
+- Fix issues from dependabot
+  ([`edacb3e`](https://github.com/f-davin/beewi_smartclim/commit/edacb3e2cc8e599fa2b6a79454e6a1a3bed0e1f2))
+
+- Update lint actions version
+  ([`19a8367`](https://github.com/f-davin/beewi_smartclim/commit/19a83670b2988f431b01fec1b43aab97bec09310))
+
+- Update python version
+  ([`e011118`](https://github.com/f-davin/beewi_smartclim/commit/e0111186d75ff40a5e55ddc8fa42b927becc2e39))
+
+- Update python version
+  ([`908c890`](https://github.com/f-davin/beewi_smartclim/commit/908c89043f0ebc3d12d4c23ac9afd0327f033a40))
+
+- Update workflow for publication
+  ([`56c188f`](https://github.com/f-davin/beewi_smartclim/commit/56c188fad1b4ef3459aad2e100998eecd3a908ff))
+
+### Features
+
+- Update pre commit configuration
+  ([`7c41d3a`](https://github.com/f-davin/beewi_smartclim/commit/7c41d3a9747a9c348616bd9334609410360391c4))
+
+
 ## v0.4.0 (2023-07-28)
 
 ### Feature

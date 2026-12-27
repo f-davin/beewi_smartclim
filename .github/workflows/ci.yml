@@ -61,8 +61,9 @@ jobs:
   release:
     runs-on: ubuntu-latest
     concurrency: release
-    environment: release
     if: github.ref == 'refs/heads/master'
+    permissions:
+      contents: write
     needs:
       - test
       - lint
@@ -78,9 +79,50 @@ jobs:
       # - Update version in code
       # - Create git tag
       # - Create GitHub release
-      # - Publish to PyPI
       - name: Python Semantic Release
-        uses: relekang/python-semantic-release@v7.34.6
+        id: semantic-release
+        uses: python-semantic-release/python-semantic-release@v10.7.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          pypi_token: ${{ secrets.PYPI_TOKEN }}
+
+      - name: Upload distributions to GitHub release
+        if: steps.semantic-release.outputs.released == 'true'
+        uses: python-semantic-release/publish-action@v10.7.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          tag: ${{ steps.semantic-release.outputs.tag }}
+
+      - name: Upload distributions
+        if: steps.semantic-release.outputs.released == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: distributions
+          path: dist
+          if-no-files-found: error
+
+    outputs:
+      released: ${{ steps.semantic-release.outputs.released }}
+
+  publish:
+    runs-on: ubuntu-latest
+    needs: release
+    if: needs.release.outputs.released == 'true'
+    environment:
+      name: release
+      url: https://pypi.org/project/beewi-smartclim-ble/
+    permissions:
+      actions: read
+      contents: read
+
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: distributions
+          path: dist
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@v1.14.3
+        with:
+          packages-dir: dist
+          password: ${{ secrets.PYPI_TOKEN }}
